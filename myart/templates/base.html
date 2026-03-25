@@ -1,0 +1,65 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student blog</title>
+    <link rel="stylesheet" href="{% static 'css/design.css' %}">
+    <link rel="stylesheet" href="{% static 'css/header.css' %}">
+    {% comment %} <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous"> {% endcomment %}
+
+</head>
+<body>
+    
+
+    <div class="header">
+        <div class="left">
+            <img src="{% static "images/logo.jpeg" %}" class="handBugger">
+            <img src="{% static "images/menu.svg" %}"class="youtube-logo">
+            <img src="{% static "images/home.svg" %}" class="handBugger">
+        </div>
+        <div class="middle">
+            <input type="text" class="searchBox" placeholder="search">
+            <button class="search"><img src="{% static "images/search.svg" %}" >
+                <div class="toolTip">Search</div>
+            </button>
+            <button  class="voice"><img src="{% static "images/students.svg" %}">
+            <div class="toolTip">Students</div>
+            </button>
+            
+        </div>
+        <div class="right">
+            <div class="note">
+                <div class="num">
+                    2
+                </div>
+                <img src="{% static "images/notifications.svg" %}" class="notifications">
+                
+            </div>
+           
+           <img src="{% static "images/profile-picture.jpeg" %}" class="channelP">
+           
+        </div>
+    </div>
+
+    <div>
+        <h1>University of Abuja</h1><br>
+        <a href="{% url 'login' %}">
+            <button>Log-in</button>
+        </a>
+        <a href="{% url 'login' %}">
+            <button>Log-out</button>
+        </a>
+        <a href="{% url 'student_registration' %}">
+            <button>Register</button>
+        </a>
+        <br><hr>
+    </div>
+     
+        {% block content %}{% endblock content %}
+   
+    
+    
+</body>
+</html>

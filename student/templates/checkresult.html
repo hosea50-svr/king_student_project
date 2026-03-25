@@ -1,0 +1,34 @@
+{% extends "base2.html" %}
+{% block content %}
+    <h1>Name: {{ students.name}}</h1>
+
+    <table class="table">
+                <tr>
+                <th>S/N</th>
+                <th>Courses</th>
+                <th>First_CA</th>
+                <th>Second_CA</th>
+                <th>Exams</th>
+                <th>Total</th>
+                <th>Grand</th>
+                <th>Comment</th>
+            </tr>
+
+        {% if results %}
+            {% for result in results %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ result.subject }}</td>
+                <td>{{ result.score }}</td>
+                <td>{{ result.score_2 }}</td>
+                <td>{{ result.score_exams }}</td>
+                <td>{{ result.total }}</td>
+                <td>{{ result.grade }}</td>
+                <td>{{ result.comment }}</td>
+            </tr>
+            {% endfor %}
+        {% else %}
+        <td colspan='2'>No result available</td>
+        {% endif %}
+        </table>
+{% endblock content %}

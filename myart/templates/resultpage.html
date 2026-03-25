@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<h2>Result Page</h2><br>
+
+    <div>
+        <div>
+            <h1>Student Profile</h1>
+            <img src="{% static "images/image 7.jpg" %}" alt="" height="150px" width="150px">
+            <h3>Name: {{ students.name }}</h3>
+            <p>Course:{{ students.course }}</p>
+     </div><hr><br>
+    <table border="1" padding="2">
+        <tr>
+            <th>S/N</th>
+            <th>Courses</th>
+            <th>First_CA</th>
+            <th>Second_CA</th>
+            <th>CA-Total</th>
+            <th>Exams</th>
+            <th>Grand-Total</th>
+            <th>Grade</th>
+            <th>Comment</th>
+        </tr>
+        <tr>
+            <td>1</td>
+            <td>Maths</td>
+            <td>23</td>
+            <td>20</td>
+            <td>45</td>
+            <td>64</td>
+            <td>222</td>
+            <td>A</td>
+            <td>C</td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td>English</td>
+            <td>13</td>
+            <td>20</td>
+            <td>45</td>
+            <td>64</td>
+            <td>222</td>
+            <td>A</td>
+            <td>C</td>
+        </tr>
+        <tr>
+            <td>3</td>
+            <td>Computer</td>
+            <td>13</td>
+            <td>20</td>
+            <td>45</td>
+            <td>64</td>
+            <td>222</td>
+            <td>A</td>
+            <td>C</td>
+        </tr>
+        <tr>
+            <td>4</td>
+            <td>History</td>
+            <td>20</td>
+            <td>45</td>
+            <td>64</td>
+            <td>35</td>
+            <td>222</td>
+            <td>A</td>
+            <td>C</td>
+        </tr>
+        <tr>
+            <td>5</td>
+            <td>Economics</td>
+            <td>20</td>
+            <td>45</td>
+            <td>64</td>
+            <td>45</td>
+            <td>222</td>
+            <td>A</td>
+            <td>C</td>
+        </tr>
+        <tr>
+            <td>6</td>
+            <td>Political_Sci</td>
+            <td>20</td>
+            <td>45</td>
+            <td>64</td>
+            <td>35</td>
+            <td>222</td>
+            <td>A</td>
+            <td>C</td>
+        </tr>
+        <tr>
+            <td>7</td>
+            <td>GST</td>
+            <td>20</td>
+            <td>45</td>
+            <td>64</td>
+            <td>37</td>
+            <td>222</td>
+            <td>A</td>
+            <td>C</td>
+        </tr>
+        <tr>
+            <td>8</td>
+            <td>Commerce</td>
+            <td>20</td>
+            <td>45</td>
+            <td>64</td>
+            <td>43</td>
+            <td>222</td>
+            <td>A</td>
+            <td>C</td>
+        </tr>
+    </table>
+    <div>
+    <hr>
+    <h3>Result Status: No result available yet</h3>
+    <a href="{% url 'home' %}">
+        <button>Back</button>
+    </a>
+{% endblock content %}
+

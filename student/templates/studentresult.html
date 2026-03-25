@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% block content %}
+    <h1>Student  Result Page</h1>
+    <hr>
+    <strong>Student  Result Status:</strong><lable> No result Yet</lable><br><br>
+
+
+     <button>Load Result</button>
+    <select>
+        <option>Result</option>
+        <option>100L</option>
+        <option>200L</option>
+        <option>300L</option>
+        <option>400L</option>
+    </select>
+
+    <select>
+        <option>Semester</option>
+        <option>First</option>
+        <option>Second</option>
+    </select>
+    <br><br>
+    <br><br>
+    <table border="1" padding="2">
+        <tr>
+            <th>S/N</th>
+            <th>Courses</th>
+            <th>First_CA</th>
+            <th>Second_CA</th>
+            <th>CA-Total</th>
+            <th>Exams</th>
+            <th>Grand-Total</th>
+            <th>Grade</th>
+            <th>Comment</th>
+        </tr>
+        <tr>
+            <td>1</td>
+            <td>Maths</td>
+            <td>23</td>
+            <td>20</td>
+            <td>45</td>
+            <td>64</td>
+            <td>222</td>
+            <td>A</td>
+            <td>C</td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td>English</td>
+            <td>13</td>
+            <td>20</td>
+            <td>45</td>
+            <td>64</td>
+            <td>222</td>
+            <td>A</td>
+            <td>C</td>
+        </tr>
+        <tr>
+            <td>3</td>
+            <td>Computer</td>
+            <td>13</td>
+            <td>20</td>
+            <td>45</td>
+            <td>64</td>
+            <td>222</td>
+            <td>A</td>
+            <td>C</td>
+        </tr>
+        <tr>
+            <td>4</td>
+            <td>History</td>
+            <td>20</td>
+            <td>45</td>
+            <td>64</td>
+            <td>35</td>
+            <td>222</td>
+            <td>A</td>
+            <td>C</td>
+        </tr>
+        <tr>
+            <td>5</td>
+            <td>Economics</td>
+            <td>20</td>
+            <td>45</td>
+            <td>64</td>
+            <td>45</td>
+            <td>222</td>
+            <td>A</td>
+            <td>C</td>
+        </tr>
+        <tr>
+            <td>6</td>
+            <td>Political_Sci</td>
+            <td>20</td>
+            <td>45</td>
+            <td>64</td>
+            <td>35</td>
+            <td>222</td>
+            <td>A</td>
+            <td>C</td>
+        </tr>
+        <tr>
+            <td>7</td>
+            <td>GST</td>
+            <td>20</td>
+            <td>45</td>
+            <td>64</td>
+            <td>37</td>
+            <td>222</td>
+            <td>A</td>
+            <td>C</td>
+        </tr>
+        <tr>
+            <td>8</td>
+            <td>Commerce</td>
+            <td>20</td>
+            <td>45</td>
+            <td>64</td>
+            <td>43</td>
+            <td>222</td>
+            <td>A</td>
+            <td>C</td>
+        </tr>
+    </table>
+    {% comment %} <a href="{% url 'id_profile' %}">
+        <button>Back</button>
+    </a>  {% endcomment %}
+   
+{% endblock content %}
