@@ -23,7 +23,7 @@ def login_view(request):
 
         if user is not None:
             login(request, user)
-            return redirect("home")  # change to your page
+            return redirect("home") 
         else:
             messages.error(request, "Invalid username or password")
 
@@ -46,7 +46,7 @@ def delete_student(request, id):
 
     if request.method == "POST":
         student.delete()
-        return redirect("home")  # change to your list page name
+        return redirect("home")
 
     return redirect("home")
 

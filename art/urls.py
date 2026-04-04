@@ -36,5 +36,6 @@ from django.http import HttpResponse
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('',include('myart.urls')),
-    path('students/', include('student.urls'))
+    path('students/', include('student.urls')),
+    path('accounts/', include('django.contrib.auth.urls')),
 ]

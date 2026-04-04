@@ -1,0 +1,86 @@
+    {% extends "base2.html" %}
+    {% load static %}
+    {% block content %}
+    <link rel="stylesheet" href="{% static 'css/about.css' %}">
+    <h2>welcome to uni Abuja</h2>
+
+    <img height="500px" width="100%">
+    <!-- <h4> {{ fname }} welcome to my django page</h4> -->
+            <div class="status">
+                 <div class="status_value">
+                    <p>Student </p>
+                    <span>20,200</span>
+                   
+                </div>
+                <div class="status_value">
+                    <p>Falculty</p>
+                    <span>25</span>
+                </div>
+                <div class="status_value">
+                    <p>Programs</p>
+                    <span>100+</span>
+                </div>
+                <div class="status_value">
+                    <p>Year of Excellence</p>
+                    <span>34</span>
+                </div>
+            </div>
+    <div class="mission">
+        <div class="mission_statement">
+            <strong>Vision</strong>
+            <p>
+                Excellence for ever
+            </p>
+        </div>
+        <div class="mission_statement">
+            <strong>Mission</strong>
+            <p>
+                Innovation and Excel
+            </p>
+        </div>
+    </div>
+    <div class="falcuties">
+        <div class="faculty_layout">
+            <strong>Social Science</strong><br>
+            <button class="faculty_button">view program</button>
+        </div>
+        <div class="faculty_layout">
+             <strong>Science</strong><br>
+            <button class="faculty_button">view program</button>
+        </div>
+        <div class="faculty_layout">
+             <strong>Art</strong><br>
+            <button class="faculty_button">view program</button>
+        </div>
+        <div class="faculty_layout">
+             <strong>Computing</strong><br>
+            <button class="faculty_button">view program</button>
+        </div>
+        <div class="faculty_layout">
+             <strong>Medicine</strong><br>
+            <button class="faculty_button">view program</button>
+        </div>
+    </div>
+    <footer>
+        <div class="footer">
+            <div class="">
+                <strong>Ready to begin your journey?</strong>
+                <p>join us in Abuja</p>
+                <a href={% url "student_registration"  %}><button class="apply_button">Apply Now</button></a>
+            
+                <img src="" alt="" class="footer-logo">
+            </div>
+            <div class="">
+                <ul>
+                    <li>@fb.com</li>
+                    <li>@Tele.com</li>
+                    <li>@i.com</li>
+                </ul>
+            </div>
+            <div class="">
+                king &copy 2026 Federal university of Abuja
+            </div>
+        </div>
+    </footer>
+   {% endblock content %}
+    

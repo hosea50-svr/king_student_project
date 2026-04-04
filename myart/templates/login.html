@@ -34,7 +34,7 @@
         button{
             width: 100%;
             padding: 10px;
-            background: #007bff;
+            background: gold;
             color: white;
             border: none;
             border-radius: 5px;
@@ -66,13 +66,24 @@
                 <button type="submit">Login</button>
             </form>
             <p>login as?</p>
-                <select>
-                <option>Student</option>
-                <option>Staff</option>
-                <option>Administrative</option>
+                <select id="dashboard-login" onclick="getLogin(value)">
+                <!-- <option value="">student</option> -->
+                <option value="student">Student</option>
+                <option value="staff">Staff</option>
+                <option value="administrative">Administrative</option>
             </select>
             {% for message in messages %}
                 <p style="color:red;">check login as status / {{ message }}</p>
             {% endfor %}
     </div>
+
+ 
 {% endblock content %}
+    <script src="../static/js/scripts.js"></script>
+
+       <!--  console.log('hello world')
+        const page_id = document.getElementById('dashboard-login').value;
+        function getLogin(value){
+            console.log(value)
+        }; -->      
+    

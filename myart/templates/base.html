@@ -44,22 +44,25 @@
     </div>
 
     <div>
-        <h1>University of Abuja</h1><br>
-        <a href="{% url 'login' %}">
-            <button>Log-in</button>
+        <h4>University of Abuja</h4><br>
+        <a href="{% url 'login' %}"> 
+            <button class="js-log-status">Log-out</button>
         </a>
-        <a href="{% url 'login' %}">
-            <button>Log-out</button>
-        </a>
-        <a href="{% url 'student_registration' %}">
+        <!-- <a href="{% url 'student_registration' %}">
             <button>Register</button>
-        </a>
+        </a> -->
         <br><hr>
     </div>
      
         {% block content %}{% endblock content %}
    
-    
+    <!-- <script>
+        
+        function status(){
+            document.querySelector('')
+            console.log('logout')
+        };
+    </script> -->
     
 </body>
 </html>

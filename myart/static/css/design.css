@@ -47,6 +47,7 @@ button:hover{
 img{
     border-radius: 6px 6px 0 0;
 }
-h1{
+h1,h4{
     text-align: center;
+    padding: 20px;
 }

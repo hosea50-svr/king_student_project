@@ -52,8 +52,6 @@ class Result(models.Model):
             return 'E'
         else:
             return 'F'
-        
-
     def comment(self):
         total = self.total()
         if total >= 70:
@@ -71,3 +69,5 @@ class Result(models.Model):
 
     def __str__(self):
         return f'{self.student.name} -  {self.subject}'
+    
+
