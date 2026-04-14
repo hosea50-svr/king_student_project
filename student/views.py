@@ -1,10 +1,12 @@
 from django.shortcuts import render,redirect,get_object_or_404
-from .models import StudentData,Result,Student
+from .models import StudentData,Student
 from . form import StudentProfile, CustomUserCreationForm
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth import authenticate,login
 from django.contrib.auth.forms import UserCreationForm
+from myart.models import Result,StudentResult
+from django.contrib import messages
 
 # Create your views here.
 def student_login(request):
@@ -12,6 +14,15 @@ def student_login(request):
 
 def about(request):
     return render(request, 'about.html')
+
+def contact(request):
+    if request.method == "POST":
+        name = request.POST.get('name')
+        email = request.POST.get('email')
+        message = request.POST.get('message')
+
+        messages.success(request, "Message sent successfully!")
+    return render(request, 'contact.html')
 
 def student_result(request):
     return render(request, 'studentresult.html')
@@ -24,12 +35,14 @@ def student_registration(request):
     text = {'forms': form}
     return render(request, 'form.html', text)
 
+@login_required
 def student_profile(request,id):
     student = get_object_or_404(StudentData,id=id)
     return render(request, 'studentprofile.html',{"student": student})
 
+
 def check_result(request,id):
-    student_id = get_object_or_404(Student,id=id)
+    student_id = get_object_or_404(StudentResult,id=id)
     result = Result.objects.filter(student_id = student_id)
     return render(request, 'checkresult.html', {'results':result,'students':student_id})
 

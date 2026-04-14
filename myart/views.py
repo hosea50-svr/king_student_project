@@ -1,7 +1,7 @@
 from django.shortcuts import render,redirect,get_object_or_404
 from django.http import HttpResponse
-from . models import Student
-from . form import StudentPagePost
+from . models import Student,StudentResult,Result,Subject
+from . form import Update,StudentPagePost
 from django.contrib.auth import authenticate, login
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
@@ -10,7 +10,7 @@ def greeting(request):
     return HttpResponse('<h1>this is a new project</h1>')
 
 def home(request):
-    student = Student.objects.all()
+    student = StudentResult.objects.all()
     return render(request, 'home.html', {'students': student})
 
 
@@ -52,14 +52,24 @@ def delete_student(request, id):
 
 
 def update_student(request, id):
-    student = get_object_or_404(Student, id=id)
-    form = StudentPagePost(request.POST or None, instance=student)
-    if form.is_valid():
-        form.save()
-        return redirect("home") 
-    return render(request, "updateform.html", {"form": form})
+    student = get_object_or_404(Result, id=id)
+    form = Result(request.POST or None,student)
+    if request.method == 'POST':
+        form = Update(request.POST, instance=student)
+        if form.is_valid():
+            form.save()
+            return redirect("home")
+    else:
+        form = Update(instance=student) 
+        return render(request, "updateform.html", {"form": form})
 
-def student_result(request, id):
-    student = get_object_or_404(Student, id=id)
-    return render(request, "resultpage.html", {'students': student})
+# def student_result(request, id):
+#     student = get_object_or_404(Student, id=id)
+#     return render(request, "resultpage.html", {'students': student})
+
+
+def student_result(request,id):
+    student_id = get_object_or_404(StudentResult,id=id)
+    result = Result.objects.filter(student_id = student_id)
+    return render(request, 'resultpage.html', {'results':result,'students':student_id})
     

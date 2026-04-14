@@ -1,10 +1,116 @@
     {% extends "base2.html" %}
     {% load static %}
     {% block content %}
-    <link rel="stylesheet" href="{% static 'css/about.css' %}">
-    <h2>welcome to uni Abuja</h2>
+<link rel="stylesheet" href="{% static 'css/about.css' %}">
 
-    <img height="500px" width="100%">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    .carousel-item {
+      height: 500px;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      position: relative;
+    }
+
+    .carousel-overlay {
+      background: rgba(0, 0, 0, 0.55);
+      height: 100%;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<div id="universityCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4000">
+
+  <div class="carousel-inner">
+
+    <!-- Slide 1 -->
+    <div class="carousel-item active"
+         style="background-image: url('https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1400&q=80');">
+      <div class="carousel-overlay">
+        <div>
+          <h1>Welcome to Abuja University</h1>
+          <p>Empowering students for global success</p>
+          <a href={% url "student_registration"  %}>
+            <button class="btn btn-warning">Apply Now</button>
+        </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="carousel-item"
+         style="background-image: url('{% static "images/student-carousel4.avif" %}'); ">
+      <div class="carousel-overlay">
+        <div>
+          <h1>Modern Lecture Halls</h1>
+          <p>World-class learning environment</p>
+          <button class="btn btn-warning">Explore Programs</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="carousel-item"
+         style="background-image: url('{% static "images/student-carousel.avif" %}');">
+      <div class="carousel-overlay">
+        <div>
+          <h1>Campus Life</h1>
+          <p>Experience vibrant student activities</p>
+          <button class="btn btn-success">View Campus</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 4 -->
+    <div class="carousel-item"
+         style="background-image: url('{% static "images/student-carousel3.avif" %}');">
+      <div class="carousel-overlay">
+        <div>
+          <h1>Research & Innovation</h1>
+          <p>Advancing knowledge and discovery</p>
+          <button class="btn btn-danger">Discover More</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 5 -->
+    <div class="carousel-item"
+         style="background-image: url('https://images.unsplash.com/photo-1596495578065-6e0763fa1178?auto=format&fit=crop&w=1400&q=80');">
+      <div class="carousel-overlay">
+        <div>
+          <h1>Library & Study Areas</h1>
+          <p>Quiet spaces designed for excellence</p>
+          <button class="btn btn-light text-dark">Read More</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Controls -->
+  <button class="carousel-control-prev" type="button" data-bs-target="#universityCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
+  </button>
+
+  <button class="carousel-control-next" type="button" data-bs-target="#universityCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon"></span>
+  </button>
+
+</div>
+
+
+    <img height="500px" width="100%" src="{% static "images/student-carousel3.avif" %}">
     <!-- <h4> {{ fname }} welcome to my django page</h4> -->
             <div class="status">
                  <div class="status_value">
@@ -21,7 +127,7 @@
                     <span>100+</span>
                 </div>
                 <div class="status_value">
-                    <p>Year of Excellence</p>
+                    <p>Year of Excellence<i class="bi bi-mortarboard-fill me-2"></i></p>
                     <span>34</span>
                 </div>
             </div>
@@ -66,21 +172,28 @@
             <div class="">
                 <strong>Ready to begin your journey?</strong>
                 <p>join us in Abuja</p>
-                <a href={% url "student_registration"  %}><button class="apply_button">Apply Now</button></a>
+                <a href={% url "student_registration"  %}>
+                    <button class="btn btn-secondary text-white p-1">Apply Now</button></a>
+                
             
                 <img src="" alt="" class="footer-logo">
             </div>
             <div class="">
-                <ul>
-                    <li>@fb.com</li>
-                    <li>@Tele.com</li>
-                    <li>@i.com</li>
+                <ul class="list-unstyled">
+                    <li><i class="bi bi-instagram"></i></li>
+                    <li><i class="bi bi-facebook"></i></li>
+                    <li><i class="bi bi-twitter"></i></li>
+                    <li><i class="bi bi-whatsapp"></i></li>
+                   
                 </ul>
             </div>
             <div class="">
                 king &copy 2026 Federal university of Abuja
+                <i class="bi bi-mortarboard-fill me-2"></i>
             </div>
         </div>
     </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
    {% endblock content %}
     
+<!-- Bootstrap 5 JS Bundle (includes Popper) -->

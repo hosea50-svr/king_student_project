@@ -54,7 +54,7 @@ input{
 .edit-profile-button{
     width: 120px;
     padding: 7px;
-    background: #007bff;
+    background: #aab6c2;
     color: white;
     border: none;
     border-radius: 30px;
@@ -63,7 +63,7 @@ input{
 
 .check-result:hover,
 .edit-profile-button:hover{
-    background: #0056b3;
+    background: gold;
 }
 .profile-container{
     padding: 50px;

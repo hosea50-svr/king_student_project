@@ -4,65 +4,61 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student blog</title>
-    <link rel="stylesheet" href="{% static 'css/design.css' %}">
-    <link rel="stylesheet" href="{% static 'css/header.css' %}">
-    {% comment %} <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous"> {% endcomment %}
-
+    <title>staffprofile</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
 </head>
 <body>
-    
 
-    <div class="header">
-        <div class="left">
-            <img src="{% static "images/logo.jpeg" %}" class="handBugger">
-            <img src="{% static "images/menu.svg" %}"class="youtube-logo">
-            <img src="{% static "images/home.svg" %}" class="handBugger">
-        </div>
-        <div class="middle">
-            <input type="text" class="searchBox" placeholder="search">
-            <button class="search"><img src="{% static "images/search.svg" %}" >
-                <div class="toolTip">Search</div>
-            </button>
-            <button  class="voice"><img src="{% static "images/students.svg" %}">
-            <div class="toolTip">Students</div>
-            </button>
-            
-        </div>
-        <div class="right">
-            <div class="note">
-                <div class="num">
-                    2
-                </div>
-                <img src="{% static "images/notifications.svg" %}" class="notifications">
-                
-            </div>
-           
-           <img src="{% static "images/profile-picture.jpeg" %}" class="channelP">
-           
-        </div>
-    </div>
+<nav class="navbar navbar-expand-lg navbar-dark bg-warning">
+  <div class="container">
 
-    <div>
-        <h4>University of Abuja</h4><br>
-        <a href="{% url 'login' %}"> 
-            <button class="js-log-status">Log-out</button>
-        </a>
-        <!-- <a href="{% url 'student_registration' %}">
-            <button>Register</button>
-        </a> -->
-        <br><hr>
+    <!-- Brand -->
+    <a class="navbar-brand text-dark" href="#"><strong>PROFILE</strong></a>
+
+    <!-- Hamburger Button -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Collapsible Content -->
+    <div class="collapse navbar-collapse" id="navbarContent">
+
+      <!-- Left Links -->
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link active" href="#">Dashboard</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Messages</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Settings</a>
+        </li>
+      </ul>
+
+      <!-- Profile Dropdown -->
+      <ul class="navbar-nav">
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown">
+            <img src="{% static "pics/img1.jpg" %}" class="rounded-circle me-2" width="35" height="35">
+            Hosea
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="#">Status</a></li>
+            <li><a class="dropdown-item" href="#">Edit Profile</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item text-danger" href="{% url 'login' %}">Logout</a></li>
+          </ul>
+        </li>
+      </ul>
+
     </div>
-     
-        {% block content %}{% endblock content %}
-   
-    <!-- <script>
-        
-        function status(){
-            document.querySelector('')
-            console.log('logout')
-        };
-    </script> -->
-    
+  </div>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+
+    {% block content %}{% endblock content %}
 </body>
 </html>

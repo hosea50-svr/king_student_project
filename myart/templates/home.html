@@ -2,34 +2,43 @@
 {% block content %}
 {% load static %}
 
-    {% comment %} <div class="container"> {% endcomment %}
-    <div class="content">
-    <div class="row">
-{% for student in students %}  
-            <div class="card">
-                <img src="{% static "images/image 7.jpg" %}" height="220px" width="312px"><br>
-                <div class="card-body">
-                    <h3>Name: {{ student.name }}</h3>
-                    <p>Course:{{ student.course }}</p>
-                    <p>Start: {{ student.start }}</p>
-                    <p>End: {{ student.end }}</p>
-                    <p>Post date: {{ student.created_at }}</p>
-                    <a href="{% url 'student_result' student.id %}">
-                    <button class="result-button">Upload Result</button>
-                    </a>
-                    <br>
+
+     <div class="container">
+      <p class="mt-3">staff profile: <span class="text-primary ">{{ request.user}}</span></p><hr>
+
+          <table class="table table-hover table-striped table-bordered text-center align-middle">
+            <thead>
+              <tr>
+                <th rowspan="2">S/N</th>
+                <th rowspan="2">Name</th>
+                <th rowspan="2">Course</th>
+                <th rowspan="2">Date joined</th>
+                <th rowspan="2">Update_result</th>
+                <th colspan="2" class="text-center">Action</th>      
+              </tr> 
+            </thead>
+            <tbody>
+              {% for student in students %}
+                <th>3</th>
+                <td>{{ student.name }}</td>
+                <td>{{ student.course }}</td>
+                <td>{{ student.start }}</td>
+                <td>
                     <a href="{% url 'update_student' student.id %}">
-                            <button>Update</button>
+                      <button class="btn btn-primary">Update_result</button>
                     </a>
-                    <form method="POST" action="{% url 'delete_student' student.id %}" style="display:inline;">
-                    {% csrf_token %}
-                        <button type="submit" class="delete">Delete</button>
-                    </form>
-                </div>
-            </div>
-    {% endfor %}
-</div>
-</div>
-    {% comment %} </div> {% endcomment %}
+                </td>
+                <td>
+                    <a href="{% url 'student_result' student.id %}">
+                      <button class="btn btn-primary">Result</button>
+                    </a>
+                </td>
+                <td><button class="btn btn-danger">Delete</button></td>   
+              </tr>
+              {% endfor %} 
+            </tbody>
+          </table> 
+   
+     </div>
 {% endblock content %}
 <script src="../static/js/scripts.js"></script>
