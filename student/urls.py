@@ -6,7 +6,7 @@ from .views import (student_login,student_profile,home_profile,register,
 student_result,student_registration,check_result,about,contact
 )
 
-# app_name ='myart'
+app_name  = 'student'
 urlpatterns = [
     path('', about, name= 'about_school' ),
     path('student_profile/<int:id>/', student_profile, name='id_profile'),

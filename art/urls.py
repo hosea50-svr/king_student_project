@@ -19,20 +19,6 @@ from django.urls import path, include
 from django.http import HttpResponse
 
 
-# def hello(request):
-#     return HttpResponse('king hello')
-
-# def greeting(request):
-#     return HttpResponse('welcom to my webpage')
-
-# def colors(request):
-#     return HttpResponse('red blue black')
-
-# def king(request):
-#     return HttpResponse('osama james joseph')
-
-
-
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('',include('myart.urls')),

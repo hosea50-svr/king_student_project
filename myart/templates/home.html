@@ -3,34 +3,115 @@
 {% load static %}
 
 
-     <div class="container">
-      <p class="mt-3">staff profile: <span class="text-primary ">{{ request.user}}</span></p><hr>
+  <div class="container-xl px-4 mt-2">
+            <div class="row">
+                <div class="col-xl-4">
+                        <div class="card mb-4 mb-xl-0">
+                            <div class="card-header">Profile Picture</div>
+                                <div class="card-body text-center">
+                                <img class="img-account-profile rounded-circle" src="{% static "images/thumbnail-2.webp" %}" alt="" height="250px" width="250px">
+                                <div class="small font-italic text-muted mb-2">Innovation and Excellence</div>
+                                <button class="btn btn-warning" type="button">Upload new image</button>
+                            </div>
+                        </div>
+                </div>
+                        <!-- <input type="file" placeholder="Upload new image"> -->
+                    <div class="col-xl-8">
+                        <div class="card mb-4">
+                            <div class="card-header">Account Details</div>
+                            <div class="card-body">
+                                <form>
+                                    <div class="mb-3">
+                                        <strong class="small mb-1" for="inputUsername">Staff Profile: <span style="color:green;">{{ request.user}}</span></strong>
+                                    </div>
+                                    <div class="row gx-3 mb-3">
+                                        <div class="col-md-6">
+                                            <strong class="small mb-1" for="inputFirstName">First name</strong>
+                                            <p>
+                                                Musa
+                                            </p>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <strong class="small mb-1" for="inputLastName">Last name</strong>
+                                            <p>
+                                                Ibrahim
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="row gx-3 mb-3">
+                                        <div class="col-md-6">
+                                            <strong class="small mb-1" for="inputOrgName">Course taking</strong>
+                                            <p>
+                                                Economic
+                                            </p>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <strong class="small mb-1" for="inputLocation">Location</strong>
+                                            <p>
+                                                Nasarawa Lafia
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <strong class="small mb-1" for="inputEmailAddress">Email address</strong>
+                                        <p>
+                                            ibrahimusa@gmail.com
+                                        </p>
+                                    </div>
+                                    <div class="row gx-3 mb-3">
+                                        <div class="col-md-6">
+                                            <strong class="small mb-1" for="inputPhone">Phone number</strong>
+                                            <p>
+                                                090 172 81865
+                                            </p>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <strong class="small mb-1" for="inputBirthday">Birthday</strong>
+                                            <p>
+                                                10/march/1960
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <!-- Save changes button-->
+                                    <a href="{% url "myart:home" %}">
+                                      <button class="btn btn-secondary" type="button">Refresh</button></a>
+                                    
+                                    <a href="#">
+                                      <button class="btn btn-secondary" type="button">Edit</button></a>
+                                    
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
+     <div class="container pb-4">
+      <hr>
+      <h6 class="text-warning">Manage Student</h6>
           <table class="table table-hover table-striped table-bordered text-center align-middle">
             <thead>
               <tr>
                 <th rowspan="2">S/N</th>
                 <th rowspan="2">Name</th>
-                <th rowspan="2">Course</th>
-                <th rowspan="2">Date joined</th>
                 <th rowspan="2">Update_result</th>
                 <th colspan="2" class="text-center">Action</th>      
               </tr> 
             </thead>
             <tbody>
               {% for student in students %}
-                <th>3</th>
+                <th>{{ forloop.counter }}</th>
                 <td>{{ student.name }}</td>
-                <td>{{ student.course }}</td>
-                <td>{{ student.start }}</td>
                 <td>
-                    <a href="{% url 'update_student' student.id %}">
-                      <button class="btn btn-primary">Update_result</button>
+                    <a href="{% url 'myart:update_student' student.id %}">
+                      <button class="btn btn-warning">Update_result</button>
                     </a>
                 </td>
                 <td>
-                    <a href="{% url 'student_result' student.id %}">
-                      <button class="btn btn-primary">Result</button>
+                    <a href="{% url 'myart:student_result' student.id %}">
+                      <button class="btn btn-warning">Result</button>
                     </a>
                 </td>
                 <td><button class="btn btn-danger">Delete</button></td>   
@@ -40,5 +121,8 @@
           </table> 
    
      </div>
+     <br>
+     <br>
+     <br>
 {% endblock content %}
 <script src="../static/js/scripts.js"></script>

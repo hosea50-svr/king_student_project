@@ -11,35 +11,52 @@
 </head>
 <body>
 
-        {% comment %} <a href="{% url 'login' %}">Login</a> {% endcomment %}
-        {% comment %} <a href="{% url 'studentprofile' %}">Home</a> {% endcomment %}
-        {% comment %} <a href="{% url 'result' %}">Check Result</a> {% endcomment %}
+      <nav id="mainNavbar" class="navbar navbar-expand-lg bg-body-tertiary fixed-top">
+          <div class="container-fluid">
+            <span class="navbar-brand bg-light p-2 rounded-2 hover" href="">About university</span>
 
-<nav class="navbar navbar-expand-lg bg-body-tertiary">
+            <button class="navbar-toggler" type="button" 
+                    data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" 
+                    aria-controls="navbarSupportedContent" aria-expanded="false" 
+                    aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+              <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                  <a  class="nav-link active bg-secondary p-1 m-1 rounded-2 text-white" aria-current="page" href="{% url 'myart:login' %}"
+                  >Portal</a>
+                </li> 
+                <a class="nav-link active bg-secondary p-1 m-1 rounded-2 text-white" aria-current="page" href="{% url 'student:contact' %}">
+                    Contact</a>
+            </div> 
+                <i class="bi bi-mortarboard-fill me-2 fs-1 ml-3 text-warning"></i>
+          </div>
+        </nav>
+        
+      <div class="container"> 
 
-  <div class="container-fluid">
-    <span class="navbar-brand bg-light p-2 rounded-2 hover" href="">About university</span>
+    <script>
+      let lastScrollTop = 0;
+      const navbar = document.getElementById("mainNavbar");
+      const scrollThreshold = 10;
 
-    <button class="navbar-toggler" type="button" 
-            data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" 
-            aria-controls="navbarSupportedContent" aria-expanded="false" 
-            aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-    </button>
-     <div class="collapse navbar-collapse" id="navbarSupportedContent">
-      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-        <li class="nav-item">
-          <a  class="nav-link active bg-secondary p-1 m-1 rounded-2 text-white" aria-current="page" href="{% url 'login' %}"
-          >Portal</a>
-        </li> 
-        <a class="nav-link active bg-secondary p-1 m-1 rounded-2 text-white" aria-current="page" href="{% url 'contact' %}">
-            Contact</a>
-    </div> 
-         <i class="bi bi-mortarboard-fill me-2 fs-1 ml-3 text-warning"></i>
-  </div>
- </nav>
- 
-<div class="container"> 
+      window.addEventListener("scroll", function () {
+          let currentScroll = window.pageYOffset || document.documentElement.scrollTop;
+
+          if (Math.abs(currentScroll - lastScrollTop) <= scrollThreshold)
+              return;
+
+          if (currentScroll > lastScrollTop && currentScroll > 110) {
+              navbar.style.top = "-80px";
+          } else {
+              navbar.style.top = "0";
+          }
+
+          lastScrollTop = currentScroll;
+    });
+</script>
+
     {% block content %}
     {% endblock content %}
 </div>

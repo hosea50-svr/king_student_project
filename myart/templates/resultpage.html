@@ -2,41 +2,43 @@
 {% load static %}
 {% block content %}
 
-    <h3>Name: {{ students.name}}</h3><hr>
+    <div class="container">
+                <h3>Name: {{ students.name}}</h3><hr>
 
-    <table class="table" border='2'>
-                <tr>
-                <th>S/N</th>
-                <th>Courses</th>
-                <th>First_CA</th>
-                <th>Second_CA</th>
-                <th>Exams</th>
-                <th>Total</th>
-                <th>Grand</th>
-                <th>Comment</th>
-            </tr>
+            <table class="table table-hover table-striped text-center table-border table-hover">
+                        <tr>
+                        <th>S/N</th>
+                        <th>Courses</th>
+                        <th>First_CA</th>
+                        <th>Second_CA</th>
+                        <th>Exams</th>
+                        <th>Total</th>
+                        <th>Grand</th>
+                        <th>Comment</th>
+                    </tr>
 
-        {% if results %}
-            {% for result in results %}
-            <tr>
-                <td>{{ forloop.counter }}</td>
-                <td>{{ result.subject }}</td>
-                <td>{{ result.score }}</td>
-                <td>{{ result.score_2 }}</td>
-                <td>{{ result.score_exams }}</td>
-                <td>{{ result.total }}</td>
-                <td>{{ result.grade }}</td>
-                <td>{{ result.comment }}</td>
-            </tr>
-            {% endfor %}
-        {% else %}
-        <td colspan='2'>No result available yet.</td>
-        {% endif %}
-        </table>
-    <hr>
-    <h3>Result Status: No result available yet</h3>
-    <a href="{% url 'home' %}">
-        <button>Back</button>
-    </a>
+                {% if results %}
+                    {% for result in results %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td>{{ result.subject }}</td>
+                        <td>{{ result.score }}</td>
+                        <td>{{ result.score_2 }}</td>
+                        <td>{{ result.score_exams }}</td>
+                        <td>{{ result.total }}</td>
+                        <td>{{ result.grade }}</td>
+                        <td>{{ result.comment }}</td>
+                    </tr>
+                </table>
+                    {% endfor %}
+                {% else %}
+                <td colspan='2'>No result available yet.</td>
+                {% endif %}
+                
+            <hr>
+            <a href="{% url 'myart:home' %}" class="btn btn-secondary">
+                Back
+            </a>
+    </div>
 {% endblock content %}
 

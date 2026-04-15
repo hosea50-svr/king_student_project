@@ -40,6 +40,9 @@ input{
     font-size: 14px;
 }
 
+#mainNavbar {
+  transition: top 0.6s ease-in-out;
+}
 
 
 /* Profile styles*/

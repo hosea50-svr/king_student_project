@@ -11,7 +11,8 @@ def greeting(request):
 
 def home(request):
     student = StudentResult.objects.all()
-    return render(request, 'home.html', {'students': student})
+    course = Result.objects.all()
+    return render(request, 'home.html', {'students': student} )
 
 
 def login_view(request):
@@ -23,7 +24,13 @@ def login_view(request):
 
         if user is not None:
             login(request, user)
-            return redirect("home") 
+
+            if user.is_staff:
+                return redirect("myart:home")  # staff app url name
+            else:
+                return redirect("student:id_profile", id=user.id)  
+                # student app url with id
+
         else:
             messages.error(request, "Invalid username or password")
 
@@ -40,6 +47,7 @@ def form(request):
         return redirect("form")
     text = {'forms': form}
     return render(request, 'form.html', text)
+
 
 def delete_student(request, id):
     student = get_object_or_404(Student, id=id)
@@ -63,9 +71,8 @@ def update_student(request, id):
         form = Update(instance=student) 
         return render(request, "updateform.html", {"form": form})
 
-# def student_result(request, id):
-#     student = get_object_or_404(Student, id=id)
-#     return render(request, "resultpage.html", {'students': student})
+def timetable(request):
+    return render(request, "timetable.html")
 
 
 def student_result(request,id):

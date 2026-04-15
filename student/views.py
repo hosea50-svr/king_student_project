@@ -60,3 +60,6 @@ def register(request):
         form = CustomUserCreationForm()
     return render(request, "user.html", {"form": form})
 
+
+# def back_to_login(request):
+#     return redirect("myart:login")
