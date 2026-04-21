@@ -15,22 +15,22 @@
                         <th>Comment</th>
                     </tr>
 
-                {% if results %}
-                    {% for result in results %}
-                    <tr>
-                        <td>{{ forloop.counter }}</td>
-                        <td>{{ result.subject }}</td>
-                        <td>{{ result.score }}</td>
-                        <td>{{ result.score_2 }}</td>
-                        <td>{{ result.score_exams }}</td>
-                        <td>{{ result.total }}</td>
-                        <td>{{ result.grade }}</td>
-                        <td>{{ result.comment }}</td>
-                    </tr>
-                    {% endfor %}
-                {% else %}
-                <td colspan='2'>No result available yet.</td>
-                {% endif %}
+                {% if result %}
+                        {% for result in result %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td>{{ result.subject }}</td>
+                            <td>{{ result.score }}</td>
+                            <td>{{ result.score_2 }}</td>
+                            <td>{{ result.score_exams }}</td>
+                            <td>{{ result.total }}</td>
+                            <td>{{ result.grade }}</td>
+                            <td>{{ result.comment }}</td>
+                        </tr>
+                        {% endfor %}
+                        {% else %}
+                        <td colspan='2'>No result available yet.</td>
+                    {% endif %}
                 </table>
     </div>
 {% endblock content %}

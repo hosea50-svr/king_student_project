@@ -1,5 +1,5 @@
 from django.shortcuts import render,redirect,get_object_or_404
-from .models import StudentData,Student
+from .models import StudentData,Student,StudentProfile
 from . form import StudentProfile, CustomUserCreationForm
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
@@ -24,8 +24,8 @@ def contact(request):
         messages.success(request, "Message sent successfully!")
     return render(request, 'contact.html')
 
-def student_result(request):
-    return render(request, 'studentresult.html')
+# def student_result(request):
+#     return render(request, 'studentresult.html')
 
 def student_registration(request):
     form = StudentProfile(request.POST or None)
@@ -40,11 +40,13 @@ def student_profile(request,id):
     student = get_object_or_404(StudentData,id=id)
     return render(request, 'studentprofile.html',{"student": student})
 
+def check_result(request):
+    return render(request, 'checkresult.html')
 
-def check_result(request,id):
-    student_id = get_object_or_404(StudentResult,id=id)
-    result = Result.objects.filter(student_id = student_id)
-    return render(request, 'checkresult.html', {'results':result,'students':student_id})
+# def check_result(request,id):
+#     student_id = get_object_or_404(StudentResult,id=id)
+#     result = Result.objects.filter(student_id = student_id)
+#     return render(request, 'resultpage.html', {'results':result,'students':student_id})
 
 @login_required
 def home_profile(request):

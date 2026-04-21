@@ -26,11 +26,10 @@ def login_view(request):
             login(request, user)
 
             if user.is_staff:
-                return redirect("myart:home")  # staff app url name
+                return redirect("myart:home")
             else:
                 return redirect("student:id_profile", id=user.id)  
-                # student app url with id
-
+            
         else:
             messages.error(request, "Invalid username or password")
 

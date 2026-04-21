@@ -1,36 +1,51 @@
 {% extends "base.html" %}
 {% load static %}
 {% block content  %}
-    <link rel="stylesheet" href="{% static 'css/main.css' %}">
-         <div class="profile-container">          
-            <div class="profile-id">          
-                <div>
-                    <h6>Student  Profile Page</h6>
+    <div class="container mt-2 p-3">
+        <div class="w-100 card p-3 bg-light">
+            <div class="row">
+                <div class="col-md-6">
+                    <img class="rounded-circle" src="{% static 'images/pic-1.webp' %}" height="300px" width="300px"><br><br>
                 </div>
-                <div>
+                <div class="col-md-4">
+                    <p>Username: {{ request.user.username }}</p>    
+                    <h6>Student  Profile Page</h6>
                     <strong>Hi, {{ student.first_name }}</strong><br><br>
-                    <a href="/students/check_result/">
-                        <button class="check-result">Check Result</button>
+                    <a href="{% url "student:check_result" %}">
+                        <button class="btn btn-warning">Check Result</button>
                     </a>
                 </div>
             </div>
+        </div><br>
 
-            <div class="profile-sec">
-                        <div>
-                            <img src="{% static 'images/pic-1.webp' %}" height="300px" width="300px"><br><br>
-                        </div>
-                        <div class="student-data">
-                            <h2>{{ student.name }}</h2>
-                            <p><label>First name:</label> {{ student.first_name }}</p>
-                            <p><label>Last name:</label> {{ student.last_name }}</p>
-                            <p><label>Age:</label> {{ student.age }}</p>
-                            <p><label>State:</label> {{ student.state }}</p>
-                            <p><label>Course:</label> {{ student.course }}</p>
-                            <p><label>Marital status:</label> {{ student.marital_status }}</p>
-                            <button class="edit-profile-button">Edit-profile</button>
-                        </div>
+        <div class="row me-1 ">   
+            <div class="col-md-6">
+                <div class="student-data card p-3 bg-light">
+                    <h2>{{ student.name }}</h2>
+                    <p><label>First name:</label> {{ student.first_name }}</p>
+                    <p><label>Last name:</label> {{ student.last_name }}</p>
+                    <p><label>Age:</label> {{ student.age }}</p>
+                    <p><label>State:</label> {{ student.state }}</p>
+                    <p><label>Course:</label> {{ student.course }}</p>
+                    <p><label>Marital status:</label> {{ student.marital_status }}</p>
+                    <button class="btn btn-secondary">Edit-profile</button>
+                </div>
+            </div>        
+            <div class="col-md-6 card pl-0 pe-0 form">
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="p-1">
+                        <input  class="form-control" type="text" name="first_name" placeholder="Edit First Name" value="{{ profile.matric_number }}"><br>
+                        <input class="form-control"  type="text" name="last_name" placeholder="Edit Last Name" value="{{ profile.department }}"><br>
+                        <input class="form-control"  type="text" name="state" placeholder="Edit State" value="{{ profile.level }}"><br>
+                        <input class="form-control"  type="text" name="phone" placeholder="Edit Number" value="{{ profile.phone }}"><br>
+                        <button class="btn btn-warning" type="submit">Save</button>
+                    </div>
+                </form> 
             </div>
-        </div>
+        </div>  
+    </div>  
+       
 
 {% endblock content  %}
 

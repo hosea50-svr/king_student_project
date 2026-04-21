@@ -71,3 +71,19 @@ class Result(models.Model):
         return f'{self.student.name} -  {self.subject}'
     
 
+from django.db import models
+from django.contrib.auth.models import User
+
+class StudentProfile(models.Model):
+    # user = models.OneToOneField(User, on_delete=models.CASCADE)
+
+    matric_number = models.CharField(max_length=20)
+    department = models.CharField(max_length=100)
+    state = models.CharField(max_length=100)
+    LGA = models.CharField(max_length=100)
+    level = models.CharField(max_length=20)
+    phone = models.CharField(max_length=15)
+    profile_picture = models.ImageField(upload_to="profiles/", blank=True, null=True)
+
+    # def __str__(self):
+    #     return self.user.username
